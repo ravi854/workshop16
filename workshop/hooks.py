@@ -264,39 +264,22 @@ page_js = {
 # ignore_translatable_strings_from = []
 
 fixtures = [
-    # Export Custom Fields for Item and Vehicle under the Workshop module
-    {
-        "dt": "Custom Field",
-        "filters": [
-            ["module", "=", "Workshop"],
-            ["dt", "in", ["Item", "Vehicle"]]
-        ]
-    },
+    # Export all Custom Fields added to any standard DocType
+    {"dt": "Custom Field", "filters": {"module": "Workshop"}},
 
-    # Export all Client Scripts created via the Desk
+    # Export Client Scripts created via the Desk
     "Client Script",
 
-    # Export all Server Scripts created via the Desk
+    # Export Server Scripts created via the Desk
     "Server Script",
 
-    # Export Property Setters for Item and Vehicle under the Workshop module
-    {
-        "dt": "Property Setter",
-        "filters": [
-            ["module", "=", "Workshop"],
-            ["doc_type", "in", ["Item", "Vehicle"]]
-        ]
-    },
+    # Optional: Export Property Setters (labels, mandatory fields, etc.)
+    {"dt": "Property Setter", "filters": {"module": "Workshop"}},
 
-    # Export Print Formats under the Workshop module
-    {
-        "dt": "Print Format",
-        "filters": [
-            ["module", "=", "Workshop"]
-        ]
-    }
+
+    {"dt": "Print Format", "filters": {"module": "Workshop"}}
+
 ]
-
 
 
 
