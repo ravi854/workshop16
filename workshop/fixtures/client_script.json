@@ -354,17 +354,6 @@
  {
   "docstatus": 0,
   "doctype": "Client Script",
-  "dt": "CRM Deal",
-  "enabled": 0,
-  "modified": "2026-11-07 08:47:40.549802",
-  "module": null,
-  "name": "Maintenance visit cteation",
-  "script": "frappe.ui.form.on('CRM Deal', {\n    status: function(frm) {\n        // Trigger immediately when user switches the status field to Dispatched in UI\n        if (frm.doc.status === 'Dispatched') {\n            frappe.call({\n                method: 'auto_create_maintenance_visit',\n                args: {\n                    deal_id: frm.doc.name\n                },\n                callback: function(r) {\n                    frappe.show_alert({\n                        message: __('Maintenance visit generation task queued in background.'),\n                        indicator: 'green'\n                    });\n                }\n            });\n        }\n    }\n});\n",
-  "view": "Form"
- },
- {
-  "docstatus": 0,
-  "doctype": "Client Script",
   "dt": "Inspection_Out",
   "enabled": 1,
   "modified": "2026-11-07 12:42:09.729601",
